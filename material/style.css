@@ -186,34 +186,23 @@ h2:first-letter {
 }
 
 /* ヘッダー */
-.nav_menu {
+.site_name {
     background: #E5E5E5;
     display: flex;
-    padding: 30px;
+    align-items: center;
+    flex: 0 0 auto;
 }
 h1 {
     font-size: 30px;
     font-weight: normal;
     font-family: "Exo", sans-serif;
+    padding: 30px;
 }
-.site_name a {
+.site_name h1 a {
     text-decoration: none;
 }
-.menu {
-    display: flex;
-    align-items: center;
-}
-.menu ul {
-    display: flex;
-    list-style: none;
-    padding-left: 30px;
-}
-.menu ul li::after {
-    content: "/";
-    margin: 0 5px;
-}
-.menu ul li:last-child::after {
-    content: "";
+.sm_nav {
+    display: none;
 }
 
 /* Index */
@@ -404,6 +393,117 @@ footer {
 }
 
 @media screen and (max-width: 768px) {
+
+    /* ハンバーガーメニュー */
+    .pc_nav {
+        display: none;
+    }
+    .sm_nav {
+        display: block;
+    }
+
+    /* ボタン本体 */
+    .sm_nav_open {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 44px;            /* タップしやすい大きさ */
+        height: 44px;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+    }
+
+    /* 三本線 */
+    .sm_nav_open span,
+    .sm_nav_open span::before,
+    .sm_nav_open span::after {
+        content: '';
+        display: block;
+        position: absolute;
+        width: 25px;
+        height: 3px;
+        border-radius: 3px;
+        background: #000000;
+        transition: .5s;
+    }
+    .sm_nav_open span::before {
+        bottom: 8px;
+    }
+    .sm_nav_open span::after {
+        top: 8px;
+    }
+
+    /* 開いている間：真ん中を消して×に */
+    .sm_nav_open[aria-expanded="true"] span {
+        background: transparent;
+    }
+    .sm_nav_open[aria-expanded="true"] span::before {
+        bottom: 0;
+        transform: rotate(45deg);
+        background: #000000;
+    }
+    .sm_nav_open[aria-expanded="true"] span::after {
+        top: 0;
+        transform: rotate(-45deg);
+        background: #000000;
+    }
+
+    /* メニュー本体（上からカットイン） */
+    .sm_nav_box {
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+        background: #E6E6E6;
+        transform: translateY(-100%);
+        visibility: hidden;     /* 閉じている間はTabで入れないように */
+        opacity: 1;
+        transition: transform .5s ease, opacity .4s ease, visibility 0s .5s;
+    }
+    .sm_nav_box.is-open {
+        transform: translateY(0);
+        visibility: visible;
+        transition: transform .5s ease, opacity .4s ease, visibility 0s;
+    }
+    /* 項目タップ後のフェードアウト */
+    .sm_nav_box.is-open.is-fading { 
+        opacity: 0;
+    }
+
+    /* 項目 */
+    .sm_nav h1 {
+        color: #000000;
+    }
+    .sm_nav p {
+        color: #000000;
+        padding: 10px 5%;
+    }
+    .sm_nav_menu {
+        list-style: none;
+        position: relative;
+        padding: 0 5%;
+    }
+    .sm_nav_menu li {
+        border-bottom: 1px solid #000000;
+        padding: 10px;
+    }
+    .sm_nav_menu li::before {
+        position: absolute;
+        right: 8%;
+        font-family: "FontAwesome";
+        font-weight: 900;
+        content: '\f105';
+        color: #000000;
+    }
+    .sm_nav_menu a {
+        color: #000000;
+        text-decoration: none;
+    }
 
     /* Index */
     .new {
