@@ -229,9 +229,6 @@ h1 {
     border-bottom: 1px solid #000000;
     padding: 10px 0 10px 10px;
 }
-.back_works.new_works {
-    padding-bottom: 0;
-}
 .index_profile {
     display: grid;
     grid-template-columns: 30% 70%;
@@ -239,6 +236,9 @@ h1 {
 }
 .profile_text {
     padding: 20px 20px 0 20px;
+}
+.index_back {
+    padding-bottom: 0;
 }
 
 /* About */
@@ -299,7 +299,7 @@ h1 {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 30px;
-    padding-top: 10px;
+    padding: 10px 0 30px 0;
 }
 .works_image a:hover {
     background: #FFFFFF;
